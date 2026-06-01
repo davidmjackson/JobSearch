@@ -8,6 +8,8 @@ def test_paths_derives_locations(tmp_path):
     assert p["master"] == tmp_path / "data" / "master.json"
     assert p["usage"] == tmp_path / "usage.json"
     assert p["raw_dir"] == tmp_path / "data" / "raw"
+    assert p["base"] == tmp_path
+    assert p["data"] == tmp_path / "data"
 
 
 def test_load_master_missing_returns_empty(tmp_path):
