@@ -40,6 +40,7 @@ def test_merge_updates_last_seen_on_repeat():
     assert master[0]["first_seen"] == "2026-06-01"
     assert master[0]["status"] == "interested"
     assert master[0]["score"] == 8
+    assert master[0]["score_notes"] == "good"
 
 
 def test_merge_dedupes_within_one_batch():
