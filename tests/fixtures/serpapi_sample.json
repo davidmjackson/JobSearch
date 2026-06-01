@@ -1,0 +1,32 @@
+{
+  "search_metadata": {"status": "Success"},
+  "jobs_results": [
+    {
+      "title": "Senior Scrum Master",
+      "company_name": "BAE Systems",
+      "location": "Warton, United Kingdom",
+      "via": "via LinkedIn",
+      "description": "Lead agile delivery for Data Foundations.",
+      "extensions": ["3 days ago", "Full-time", "Work from home"],
+      "detected_extensions": {
+        "posted_at": "3 days ago",
+        "schedule_type": "Full-time",
+        "work_from_home": true
+      },
+      "job_id": "eyJqb2JfdGl0bGUi",
+      "apply_options": [
+        {"title": "LinkedIn", "link": "https://linkedin.com/jobs/123"},
+        {"title": "Indeed", "link": "https://indeed.com/jobs/123"}
+      ]
+    },
+    {
+      "title": "Delivery Manager",
+      "company_name": "Scottish Government",
+      "location": "Edinburgh, United Kingdom",
+      "via": "via Civil Service Jobs",
+      "description": "Delivery Manager for Social Security Programme.",
+      "detected_extensions": {"posted_at": "1 day ago"},
+      "share_link": "https://google.com/search?q=delivery+manager"
+    }
+  ]
+}
