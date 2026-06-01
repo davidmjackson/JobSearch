@@ -4,9 +4,12 @@ import os
 
 
 def load(path):
-    data = json.loads(open(path, encoding="utf-8").read())
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
     if not data.get("titles"):
         raise ValueError("config 'titles' must be a non-empty list")
+    if not data.get("base_dir"):
+        raise ValueError("config 'base_dir' is required")
     api_key = os.environ.get("SERPAPI_KEY")
     if not api_key:
         raise RuntimeError("SERPAPI_KEY environment variable is not set")

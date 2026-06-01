@@ -42,3 +42,12 @@ def test_load_missing_titles_raises(tmp_path, monkeypatch):
     path = write_config(tmp_path, data)
     with pytest.raises(ValueError, match="titles"):
         config.load(path)
+
+
+def test_load_missing_base_dir_raises(tmp_path, monkeypatch):
+    monkeypatch.setenv("SERPAPI_KEY", "secret")
+    data = valid_data(tmp_path)
+    del data["base_dir"]
+    path = write_config(tmp_path, data)
+    with pytest.raises(ValueError, match="base_dir"):
+        config.load(path)
