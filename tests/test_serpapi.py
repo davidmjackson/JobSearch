@@ -45,3 +45,18 @@ def test_parse_falls_back_to_share_link():
 def test_parse_empty_results_returns_empty_list():
     assert serpapi.parse_jobs({"jobs_results": []}) == []
     assert serpapi.parse_jobs({}) == []
+
+
+def test_search_titles_aggregates_and_counts_calls(monkeypatch):
+    calls = []
+
+    def fake_fetch(title, location, api_key):
+        calls.append((title, location, api_key))
+        return load()  # 2 jobs each
+
+    monkeypatch.setattr(serpapi, "fetch", fake_fetch)
+    jobs, api_calls = serpapi.search_titles(
+        ["Scrum Master", "Delivery Manager"], "United Kingdom", "KEY")
+    assert api_calls == 2
+    assert len(jobs) == 4
+    assert calls[0] == ("Scrum Master", "United Kingdom", "KEY")
