@@ -1,11 +1,21 @@
-"""MCP server exposing the job-search tools via FastMCP."""
+"""MCP server exposing the job-search tools via FastMCP.
+
+The SerpApi key is read from a gitignored `.env` at the project root (so it
+never has to be passed through the Windows->WSL boundary, which does not
+propagate env vars). Paths resolve from the project root regardless of the
+working directory the server is launched with.
+"""
 import os
 from datetime import datetime, timezone
+from pathlib import Path
 
+from dotenv import load_dotenv
 from mcp.server.fastmcp import FastMCP
 from jobsearch import config, service
 
-_CONFIG_PATH = os.environ.get("JOBSEARCH_CONFIG", "config.json")
+_ROOT = Path(__file__).resolve().parents[2]
+load_dotenv(_ROOT / ".env")
+_CONFIG_PATH = os.environ.get("JOBSEARCH_CONFIG", str(_ROOT / "config.json"))
 _cfg = config.load(_CONFIG_PATH)
 
 mcp = FastMCP("jobsearch")
