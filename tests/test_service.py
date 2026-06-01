@@ -82,3 +82,20 @@ def test_get_usage_reports_month(cfg):
     assert info["used"] == 40
     assert info["cap"] == 250
     assert info["remaining"] == 210
+
+
+def test_run_job_search_warns_when_budget_low(cfg, monkeypatch):
+    # Pre-spend 248 of 250; a search of 2 calls lands exactly at 0 remaining (<25)
+    store.save_usage(cfg["base_dir"], {"2026-06": 248})
+    monkeypatch.setattr(serpapi, "search_titles", fake_search([], 2))
+    result = service.run_job_search(cfg, today="2026-06-01", stamp="s")
+    assert result["budget_remaining"] == 0
+    assert "warning" in result
+    assert "0" in result["warning"]
+
+
+def test_run_job_search_no_warning_when_budget_healthy(cfg, monkeypatch):
+    monkeypatch.setattr(serpapi, "search_titles", fake_search([], 2))
+    result = service.run_job_search(cfg, today="2026-06-01", stamp="s")
+    assert result["budget_remaining"] == 248
+    assert "warning" not in result
