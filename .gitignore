@@ -6,3 +6,4 @@ venv/
 *.key
 secrets.json
 .pytest_cache/
+config.json
